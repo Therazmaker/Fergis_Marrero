@@ -60,6 +60,47 @@ const EXTRA_PANELS: { id: ContentPanelId; label: string }[] = [
   { id: 'footer', label: 'Footer y Newsletter' },
 ];
 
+function hexLuminance(hex: string): number {
+  const clean = hex.replace('#', '');
+  if (clean.length !== 6) return 0.5;
+  const r = parseInt(clean.slice(0, 2), 16) / 255;
+  const g = parseInt(clean.slice(2, 4), 16) / 255;
+  const b = parseInt(clean.slice(4, 6), 16) / 255;
+  return 0.299 * r + 0.587 * g + 0.114 * b;
+}
+
+function contrastOn(hex: string): string {
+  return hexLuminance(hex) > 0.58 ? '#111111' : '#FFFFFF';
+}
+
+function buildThemeFromFiveColors(
+  name: string,
+  colors: [string, string, string, string, string],
+  baseTheme: ThemeTokens
+): ThemeTokens {
+  const [background, text, pillBg, accent, announcementBg] = colors;
+  const isDark = hexLuminance(background) < 0.45;
+  return {
+    id: `custom-${Date.now()}`,
+    name: name.trim() || 'Mi Paleta Personalizada',
+    mode: isDark ? 'dark' : 'light',
+    background,
+    surface: isDark ? '#171B26' : '#F6F3EC',
+    text,
+    mutedText: isDark ? '#A7A39B' : '#5E5B55',
+    announcementBg,
+    announcementText: contrastOn(announcementBg),
+    pillBg,
+    pillText: contrastOn(pillBg),
+    accent,
+    accentText: contrastOn(accent),
+    heroText: '#F7EBC6',
+    borderColor: isDark ? '#272D3F' : '#E6E1D6',
+    headingFont: baseTheme.headingFont,
+    bodyFont: baseTheme.bodyFont,
+  };
+}
+
 export function VisualEditor({ initialConfig, onExitEditor }: Props) {
   const [config, setConfig] = useState<SiteConfig>(initialConfig);
   const [history, setHistory] = useState<SiteConfig[]>([initialConfig]);
@@ -73,6 +114,15 @@ export function VisualEditor({ initialConfig, onExitEditor }: Props) {
   const [showPublishModal, setShowPublishModal] = useState(false);
   const [publishing, setPublishing] = useState(false);
   const [toast, setToast] = useState<{ type: 'ok' | 'err'; text: string } | null>(null);
+  const [showPaletteCreator, setShowPaletteCreator] = useState(false);
+  const [newPaletteName, setNewPaletteName] = useState('');
+  const [newPaletteColors, setNewPaletteColors] = useState<[string, string, string, string, string]>([
+    '#FFFFFF',
+    '#141414',
+    '#F2E8B8',
+    '#98AD66',
+    '#7A1C1C',
+  ]);
 
   useEffect(() => {
     saveDraftSite(config);
@@ -365,22 +415,180 @@ export function VisualEditor({ initialConfig, onExitEditor }: Props) {
                           <div>
                             <p className="text-xs font-semibold text-white">{preset.name}</p>
                             <div className="mt-1.5 flex items-center gap-1.5">
-                              {[preset.background, preset.pillBg, preset.accent, preset.announcementBg].map(
-                                (c, idx) => (
-                                  <span
-                                    key={idx}
-                                    className="h-4 w-4 rounded-full border border-white/20"
-                                    style={{ backgroundColor: c }}
-                                  />
-                                )
-                              )}
+                              {[
+                                preset.background,
+                                preset.text,
+                                preset.pillBg,
+                                preset.accent,
+                                preset.announcementBg,
+                              ].map((c, idx) => (
+                                <span
+                                  key={idx}
+                                  className="h-4 w-4 rounded-full border border-white/25"
+                                  style={{ backgroundColor: c }}
+                                />
+                              ))}
                             </div>
                           </div>
                           {active && <Check className="h-4 w-4 text-amber-300" />}
                         </button>
                       );
                     })}
+
+                    {/* Saved Custom Palettes */}
+                    {(config.customPalettes || []).map((palette) => {
+                      const active = config.theme.id === palette.id;
+                      return (
+                        <div
+                          key={palette.id}
+                          className={`flex w-full items-center justify-between gap-2 rounded-xl border p-3 transition ${
+                            active
+                              ? 'border-amber-300 bg-amber-300/10'
+                              : 'border-neutral-800 bg-neutral-900/60 hover:border-neutral-700'
+                          }`}
+                        >
+                          <button
+                            type="button"
+                            onClick={() =>
+                              commitChange((prev) => ({ ...prev, theme: { ...palette } }))
+                            }
+                            className="min-w-0 flex-1 text-left"
+                          >
+                            <p className="truncate text-xs font-semibold text-white">
+                              {palette.name}
+                            </p>
+                            <div className="mt-1.5 flex items-center gap-1.5">
+                              {[
+                                palette.background,
+                                palette.text,
+                                palette.pillBg,
+                                palette.accent,
+                                palette.announcementBg,
+                              ].map((c, idx) => (
+                                <span
+                                  key={idx}
+                                  className="h-4 w-4 rounded-full border border-white/25"
+                                  style={{ backgroundColor: c }}
+                                />
+                              ))}
+                            </div>
+                          </button>
+                          <div className="flex items-center gap-1.5">
+                            {active && <Check className="h-4 w-4 text-amber-300" />}
+                            <button
+                              type="button"
+                              title="Eliminar paleta"
+                              onClick={() =>
+                                commitChange((prev) => ({
+                                  ...prev,
+                                  customPalettes: (prev.customPalettes || []).filter(
+                                    (p) => p.id !== palette.id
+                                  ),
+                                }))
+                              }
+                              className="rounded p-1 text-neutral-500 transition hover:bg-neutral-800 hover:text-red-400"
+                            >
+                              <Trash2 className="h-3.5 w-3.5" />
+                            </button>
+                          </div>
+                        </div>
+                      );
+                    })}
                   </div>
+
+                  {/* Create & Save 5-Color Custom Palette */}
+                  {!showPaletteCreator ? (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setNewPaletteName('');
+                        setNewPaletteColors([
+                          config.theme.background,
+                          config.theme.text,
+                          config.theme.pillBg,
+                          config.theme.accent,
+                          config.theme.announcementBg,
+                        ]);
+                        setShowPaletteCreator(true);
+                      }}
+                      className="mt-2.5 flex w-full items-center justify-center gap-1.5 rounded-xl border border-dashed border-neutral-700 py-2.5 text-xs font-medium text-amber-200 transition hover:border-amber-300 hover:bg-amber-300/5"
+                    >
+                      <Plus className="h-3.5 w-3.5" />
+                      <span>Agregar mi paleta (5 colores)</span>
+                    </button>
+                  ) : (
+                    <div className="mt-2.5 space-y-2.5 rounded-xl border border-amber-300/40 bg-neutral-900/90 p-3">
+                      <div className="flex items-center justify-between">
+                        <span className="text-[11px] font-semibold uppercase tracking-wider text-amber-200">
+                          Nueva paleta (5 colores)
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => setShowPaletteCreator(false)}
+                          className="text-[11px] text-neutral-400 hover:text-white"
+                        >
+                          Cerrar
+                        </button>
+                      </div>
+
+                      <TextField
+                        label="Nombre de la paleta"
+                        value={newPaletteName}
+                        onChange={setNewPaletteName}
+                        placeholder="Ej. Luna Rosa, Oro Celestial..."
+                      />
+
+                      <div className="space-y-1.5">
+                        {[
+                          { idx: 0, label: '1. Fondo principal' },
+                          { idx: 1, label: '2. Texto principal' },
+                          { idx: 2, label: '3. Menú píldora / botón' },
+                          { idx: 3, label: '4. Color acento (reseñas)' },
+                          { idx: 4, label: '5. Barra superior' },
+                        ].map(({ idx, label }) => (
+                          <ColorField
+                            key={idx}
+                            label={label}
+                            value={newPaletteColors[idx]}
+                            onChange={(val) => {
+                              const next = [...newPaletteColors] as [
+                                string,
+                                string,
+                                string,
+                                string,
+                                string,
+                              ];
+                              next[idx] = val;
+                              setNewPaletteColors(next);
+                            }}
+                          />
+                        ))}
+                      </div>
+
+                      <div className="flex items-center gap-2 pt-1">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const created = buildThemeFromFiveColors(
+                              newPaletteName,
+                              newPaletteColors,
+                              config.theme
+                            );
+                            commitChange((prev) => ({
+                              ...prev,
+                              theme: created,
+                              customPalettes: [...(prev.customPalettes || []), created],
+                            }));
+                            setShowPaletteCreator(false);
+                            notify('ok', `Paleta "${created.name}" guardada y aplicada.`);
+                          }}
+                          className="flex-1 rounded-lg bg-amber-300 py-2 text-xs font-semibold text-neutral-950 transition hover:bg-amber-200"
+                        >
+                          Guardar y aplicar paleta
+                        </button>
+                      </div>
+                    </div>
+                  )}
                 </div>
 
                 <div className="space-y-2 border-t border-neutral-800 pt-4">

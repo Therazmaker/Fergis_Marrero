@@ -60,19 +60,26 @@ export function ColorField({
   value: string;
   onChange: (val: string) => void;
 }) {
+  const safeHex = /^#[0-9a-fA-F]{6}$/.test(value) ? value : '#000000';
   return (
-    <label className="flex items-center justify-between gap-3 rounded-lg border border-neutral-800 bg-neutral-900/70 px-3 py-2">
-      <span className="text-xs text-neutral-300">{label}</span>
-      <div className="flex items-center gap-2">
-        <span className="font-mono text-[10px] uppercase text-neutral-400">{value}</span>
+    <div className="flex items-center justify-between gap-2 rounded-lg border border-neutral-800 bg-neutral-900/70 px-3 py-2">
+      <span className="truncate text-xs text-neutral-300">{label}</span>
+      <div className="flex shrink-0 items-center gap-2">
         <input
-          type="color"
+          type="text"
           value={value}
           onChange={(e) => onChange(e.target.value)}
-          className="h-6 w-8 cursor-pointer rounded border-0 bg-transparent p-0"
+          maxLength={7}
+          className="w-[68px] rounded border border-neutral-800 bg-neutral-950 px-1.5 py-0.5 font-mono text-[10px] uppercase text-neutral-200 outline-none focus:border-amber-400"
+        />
+        <input
+          type="color"
+          value={safeHex}
+          onChange={(e) => onChange(e.target.value)}
+          className="h-6 w-7 cursor-pointer rounded border-0 bg-transparent p-0"
         />
       </div>
-    </label>
+    </div>
   );
 }
 

@@ -222,6 +222,7 @@ export interface SiteConfig {
   version: number;
   updatedAt: string;
   theme: ThemeTokens;
+  customPalettes?: ThemeTokens[];
   sectionOrder: SectionId[];
   hiddenSections: SectionId[];
   announcement: AnnouncementConfig;

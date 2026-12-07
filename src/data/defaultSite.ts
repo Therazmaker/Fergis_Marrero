@@ -64,6 +64,7 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
   version: 1,
   updatedAt: new Date().toISOString(),
   theme: THEME_PRESETS[0],
+  customPalettes: [],
   sectionOrder: [
     'hero',
     'services',
