@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fergis Marrero — En Mantenimiento</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Mona+Sans:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html,
+      body {
+        height: 100%;
+        width: 100%;
+        background-color: #0b0d14;
+        color: #f5efe2;
+        font-family: 'Mona Sans', system-ui, -apple-system, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
+      }
+
+      .hero {
+        position: relative;
+        min-height: 100vh;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem;
+        text-align: center;
+        isolation: isolate;
+      }
+
+      .bg-img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+        z-index: -2;
+      }
+
+      .overlay {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+          circle at center,
+          rgba(11, 13, 20, 0.45) 0%,
+          rgba(11, 13, 20, 0.78) 100%
+        );
+        z-index: -1;
+      }
+
+      .card {
+        max-width: 640px;
+        width: 100%;
+        padding: 3rem 2rem;
+        border-radius: 28px;
+        background: rgba(14, 17, 27, 0.48);
+        border: 1px solid rgba(242, 223, 172, 0.18);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        box-shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
+      }
+
+      .star {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        border-radius: 9999px;
+        border: 1px solid rgba(242, 223, 172, 0.35);
+        color: #e6cf8e;
+        font-size: 18px;
+        margin-bottom: 1.5rem;
+      }
+
+      .eyebrow {
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.24em;
+        text-transform: uppercase;
+        color: #e6cf8e;
+        opacity: 0.9;
+      }
+
+      h1 {
+        font-family: 'Instrument Serif', Georgia, serif;
+        font-weight: 400;
+        font-size: clamp(2.75rem, 6vw, 4.5rem);
+        line-height: 1.02;
+        letter-spacing: -0.01em;
+        color: #f7ebd0;
+        margin-top: 0.75rem;
+      }
+
+      .divider {
+        width: 56px;
+        height: 1px;
+        background: rgba(230, 207, 142, 0.4);
+        margin: 1.75rem auto;
+      }
+
+      p {
+        font-size: 0.98rem;
+        line-height: 1.7;
+        color: rgba(245, 239, 226, 0.82);
+        max-width: 460px;
+        margin: 0 auto;
+      }
+
+      .badge {
+        display: inline-block;
+        margin-top: 2rem;
+        padding: 0.6rem 1.4rem;
+        border-radius: 9999px;
+        background: rgba(230, 207, 142, 0.14);
+        border: 1px solid rgba(230, 207, 142, 0.35);
+        color: #f2dfac;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+
+      .footer {
+        position: absolute;
+        bottom: 1.5rem;
+        left: 0;
+        right: 0;
+        text-align: center;
+        font-size: 11px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: rgba(245, 239, 226, 0.5);
+      }
+    </style>
+  </head>
+  <body>
+    <main class="hero">
+      <img
+        src="/maintenance-bg.jpg"
+        alt="Fergis Marrero — Sitio en mantenimiento"
+        class="bg-img"
+      />
+      <div class="overlay"></div>
+
+      <section class="card" aria-label="Sitio en mantenimiento">
+        <div class="star" aria-hidden="true">✦</div>
+        <div class="eyebrow">Fergis Marrero</div>
+        <h1>Sitio en mantenimiento</h1>
+        <div class="divider"></div>
+        <p>
+          Estamos renovando este espacio para ti. Muy pronto volveremos con una nueva experiencia.
+        </p>
+        <div class="badge">Próximamente</div>
+      </section>
+
+      <footer class="footer">FERGIS MARRERO · FERGISMARRERO.COM</footer>
+    </main>
+  </body>
+</html>
