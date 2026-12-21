@@ -2,7 +2,7 @@
 
 [build]
   command = ""
-  publish = "maintenance"
+  publish = "site"
 
 [[redirects]]
   from = "/*"
