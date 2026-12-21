@@ -81,84 +81,32 @@
          (Set SHOW_ENERGIA_2027 = false in JS in Feb)
       ----------------------------------------- */
       .promo-2027 {
-        background: linear-gradient(105deg, #59160d 0%, #7d2518 55%, #9b3b1e 100%);
-        color: #fff6df;
-        position: relative;
-        overflow: hidden;
-      }
-
-      .promo-2027::before {
-        content: '';
-        position: absolute;
-        inset: 0;
-        background: radial-gradient(circle at 18% 50%, rgba(252, 232, 166, 0.22), transparent 55%),
-          radial-gradient(circle at 86% 30%, rgba(240, 194, 75, 0.2), transparent 50%);
-        pointer-events: none;
-      }
-
-      .promo-2027-inner {
-        position: relative;
-        z-index: 1;
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: space-between;
-        gap: 14px;
-        padding: 16px 20px;
+        padding: 20px 20px 0;
         max-width: 1060px;
         margin: 0 auto;
       }
 
-      .promo-2027-copy {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 10px 14px;
+      .promo-2027-btn {
+        display: block;
+        width: 100%;
+        padding: 0;
+        border-radius: var(--radius-xl);
+        overflow: hidden;
+        border: 2px solid #e6c677;
+        box-shadow: 0 18px 46px rgba(110, 31, 20, 0.14);
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+        position: relative;
       }
 
-      .promo-pill {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        background: #fce8a6;
-        color: #4f140c;
-        font-weight: 700;
-        font-size: 11px;
-        letter-spacing: 0.14em;
-        text-transform: uppercase;
-        padding: 5px 12px;
-        border-radius: 999px;
+      .promo-2027-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 24px 56px rgba(110, 31, 20, 0.2);
       }
 
-      .promo-text {
-        font-size: 15px;
-        color: #fff7e4;
-      }
-
-      .promo-text strong {
-        font-weight: 700;
-        color: #fce8a6;
-      }
-
-      .promo-cta {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        background: #fce8a6;
-        color: #4f140c;
-        font-weight: 700;
-        font-size: 13px;
-        letter-spacing: 0.06em;
-        text-transform: uppercase;
-        padding: 10px 20px;
-        border-radius: 999px;
-        transition: transform 0.2s ease, background 0.2s ease;
-        white-space: nowrap;
-      }
-
-      .promo-cta:hover {
-        background: #ffffff;
-        transform: translateY(-1px);
+      .promo-2027-btn img {
+        width: 100%;
+        height: auto;
+        display: block;
       }
 
       /* -----------------------------------------
@@ -852,26 +800,7 @@
     </style>
   </head>
   <body>
-    <!-- 1. SPECIAL PROMO BANNER: ENERGÍA 2027 (fácil de ocultar en febrero) -->
-    <div id="promo-energia-2027" class="promo-2027">
-      <div class="promo-2027-inner">
-        <div class="promo-2027-copy">
-          <span class="promo-pill">✦ Especial hasta febrero</span>
-          <span class="promo-text">
-            <strong>Lectura Energía 2027:</strong> descubre las energías clave que guiarán tu nuevo año.
-          </span>
-        </div>
-        <button
-          type="button"
-          class="promo-cta"
-          onclick="openCheckout('energia-2027')"
-        >
-          Reservar Energía 2027 →
-        </button>
-      </div>
-    </div>
-
-    <!-- 2. SIMPLE HEADER -->
+    <!-- 1. SIMPLE HEADER -->
     <header class="nav">
       <div class="container nav-inner">
         <a href="#inicio" class="brand">🌻 Fergis Marrero</a>
@@ -883,6 +812,21 @@
         </nav>
       </div>
     </header>
+
+    <!-- 2. SPECIAL PROMO BANNER: ENERGÍA 2027 (clic en el banner abre la reserva; fácil de ocultar en febrero) -->
+    <section id="promo-energia-2027" class="promo-2027" aria-label="Promoción Energía 2027">
+      <button
+        type="button"
+        class="promo-2027-btn"
+        onclick="openCheckout('energia-2027')"
+        aria-label="Reservar Lectura Especial Energía 2027"
+      >
+        <img
+          src="images/banner-energia-2027.jpg"
+          alt="Energía 2027 — Descubre qué trae este año para ti. Reserva tu lectura."
+        />
+      </button>
+    </section>
 
     <!-- 3. HERO / PROFILE (UNA SOLA FOTO DE PERFIL FÁCIL DE CAMBIAR) -->
     <section id="inicio" class="hero">
