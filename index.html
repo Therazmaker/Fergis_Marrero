@@ -1,0 +1,1335 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fergis Marrero — Tarot y Astrología</title>
+    <meta
+      name="description"
+      content="Sesiones de Tarot y Astrología por videollamada con Fergis Marrero. Lectura de Tarot, Energía 2027, Big Three, Carta Natal, Revolución Solar, Tránsitos y Sinastría."
+    />
+    <!-- Glacial Indifference (Normal 400 + Bold 700) -->
+    <link
+      href="https://fonts.cdnfonts.com/css/glacial-indifference-2"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #fffaf0;
+        --bg-soft: #fff3d6;
+        --card: #ffffff;
+        --gold-soft: #fce8a6;
+        --gold: #f0c24b;
+        --burgundy: #6e1f14;
+        --burgundy-dark: #4f140c;
+        --ink: #361710;
+        --muted: #785549;
+        --border: #eedcb6;
+        --radius-xl: 28px;
+        --radius-lg: 20px;
+        --shadow-soft: 0 18px 50px rgba(110, 31, 20, 0.08);
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: 'Glacial Indifference', 'Avenir Next', 'Century Gothic', system-ui, sans-serif;
+        font-weight: 400;
+        background-color: var(--bg);
+        color: var(--ink);
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
+      }
+
+      img {
+        display: block;
+        max-width: 100%;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      button {
+        font-family: inherit;
+        cursor: pointer;
+        border: none;
+        background: none;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 1060px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      /* -----------------------------------------
+         1. SPECIAL PROMO BANNER: ENERGÍA 2027
+         (Set SHOW_ENERGIA_2027 = false in JS in Feb)
+      ----------------------------------------- */
+      .promo-2027 {
+        background: linear-gradient(105deg, #59160d 0%, #7d2518 55%, #9b3b1e 100%);
+        color: #fff6df;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .promo-2027::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(circle at 18% 50%, rgba(252, 232, 166, 0.22), transparent 55%),
+          radial-gradient(circle at 86% 30%, rgba(240, 194, 75, 0.2), transparent 50%);
+        pointer-events: none;
+      }
+
+      .promo-2027-inner {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        padding: 16px 20px;
+        max-width: 1060px;
+        margin: 0 auto;
+      }
+
+      .promo-2027-copy {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px 14px;
+      }
+
+      .promo-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: #fce8a6;
+        color: #4f140c;
+        font-weight: 700;
+        font-size: 11px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        padding: 5px 12px;
+        border-radius: 999px;
+      }
+
+      .promo-text {
+        font-size: 15px;
+        color: #fff7e4;
+      }
+
+      .promo-text strong {
+        font-weight: 700;
+        color: #fce8a6;
+      }
+
+      .promo-cta {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: #fce8a6;
+        color: #4f140c;
+        font-weight: 700;
+        font-size: 13px;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        padding: 10px 20px;
+        border-radius: 999px;
+        transition: transform 0.2s ease, background 0.2s ease;
+        white-space: nowrap;
+      }
+
+      .promo-cta:hover {
+        background: #ffffff;
+        transform: translateY(-1px);
+      }
+
+      /* -----------------------------------------
+         2. SIMPLE NAVIGATION
+      ----------------------------------------- */
+      .nav {
+        position: sticky;
+        top: 0;
+        z-index: 30;
+        background: rgba(255, 250, 240, 0.88);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(238, 220, 182, 0.7);
+      }
+
+      .nav-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 68px;
+      }
+
+      .brand {
+        font-weight: 700;
+        font-size: 20px;
+        letter-spacing: 0.04em;
+        color: var(--burgundy);
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+        font-size: 15px;
+      }
+
+      .nav-links a {
+        color: var(--ink);
+        transition: color 0.2s;
+      }
+
+      .nav-links a:hover {
+        color: var(--burgundy);
+      }
+
+      .nav-btn {
+        background: var(--burgundy);
+        color: #fff9eb !important;
+        font-weight: 700;
+        font-size: 13px;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        padding: 10px 18px;
+        border-radius: 999px;
+        transition: background 0.2s, transform 0.2s;
+      }
+
+      .nav-btn:hover {
+        background: var(--burgundy-dark);
+        transform: translateY(-1px);
+      }
+
+      /* -----------------------------------------
+         3. HERO / PROFILE SECTION (1 PROFILE PHOTO)
+      ----------------------------------------- */
+      .hero {
+        padding: 56px 0 64px;
+      }
+
+      .hero-card {
+        display: grid;
+        grid-template-columns: 320px 1fr;
+        gap: 44px;
+        align-items: center;
+        background: linear-gradient(135deg, #fffdf7 0%, #fff4d8 100%);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-xl);
+        padding: 36px;
+        box-shadow: var(--shadow-soft);
+      }
+
+      .profile-wrap {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 4 / 5;
+        border-radius: 24px;
+        overflow: hidden;
+        border: 4px solid #ffffff;
+        box-shadow: 0 14px 36px rgba(110, 31, 20, 0.14);
+        background: var(--gold-soft);
+      }
+
+      .profile-wrap img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center top;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--burgundy);
+        background: rgba(252, 232, 166, 0.75);
+        padding: 6px 14px;
+        border-radius: 999px;
+      }
+
+      .hero h1 {
+        font-size: clamp(2.4rem, 5vw, 3.6rem);
+        font-weight: 700;
+        line-height: 1.06;
+        color: var(--burgundy);
+        margin-top: 16px;
+        letter-spacing: -0.01em;
+      }
+
+      .hero-sub {
+        font-size: clamp(1.1rem, 2vw, 1.35rem);
+        font-weight: 700;
+        color: var(--ink);
+        margin-top: 8px;
+      }
+
+      .hero-bio {
+        margin-top: 16px;
+        font-size: 16px;
+        color: var(--muted);
+        max-width: 520px;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 26px;
+      }
+
+      .btn-primary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        background: var(--burgundy);
+        color: #fffaf0;
+        font-weight: 700;
+        font-size: 14px;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        padding: 13px 26px;
+        border-radius: 999px;
+        transition: background 0.2s, transform 0.2s;
+      }
+
+      .btn-primary:hover {
+        background: var(--burgundy-dark);
+        transform: translateY(-1px);
+      }
+
+      .btn-secondary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        background: #ffffff;
+        color: var(--burgundy);
+        border: 1.5px solid var(--burgundy);
+        font-weight: 700;
+        font-size: 14px;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        padding: 12px 24px;
+        border-radius: 999px;
+        transition: background 0.2s, transform 0.2s;
+      }
+
+      .btn-secondary:hover {
+        background: var(--gold-soft);
+        transform: translateY(-1px);
+      }
+
+      .video-badge {
+        margin-top: 22px;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 13px;
+        color: var(--muted);
+      }
+
+      /* -----------------------------------------
+         4. SERVICE SECTIONS (TAROT FIRST, ASTROLOGY SECOND)
+      ----------------------------------------- */
+      .service-section {
+        padding: 28px 0 64px;
+      }
+
+      .section-banner {
+        position: relative;
+        width: 100%;
+        height: 300px;
+        border-radius: var(--radius-xl);
+        overflow: hidden;
+        margin-bottom: 28px;
+        border: 1px solid var(--border);
+        box-shadow: var(--shadow-soft);
+      }
+
+      .section-banner img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .section-banner-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          90deg,
+          rgba(79, 20, 12, 0.82) 0%,
+          rgba(79, 20, 12, 0.42) 48%,
+          rgba(79, 20, 12, 0.12) 100%
+        );
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        padding: 32px 36px;
+        color: #fff9ec;
+      }
+
+      .section-banner-overlay span {
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: #fce8a6;
+      }
+
+      .section-banner-overlay h2 {
+        font-size: clamp(2rem, 4.2vw, 3rem);
+        font-weight: 700;
+        line-height: 1.08;
+        margin-top: 6px;
+      }
+
+      .section-banner-overlay p {
+        margin-top: 8px;
+        font-size: 15px;
+        max-width: 480px;
+        color: rgba(255, 249, 236, 0.92);
+      }
+
+      .services-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      .service-card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        padding: 24px 24px 22px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 18px;
+        transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      }
+
+      .service-card:hover {
+        transform: translateY(-3px);
+        border-color: #dfb963;
+        box-shadow: 0 16px 38px rgba(110, 31, 20, 0.1);
+      }
+
+      .service-card.featured {
+        background: linear-gradient(145deg, #fffbf0 0%, #fff1c7 100%);
+        border: 1.5px solid #d9a43c;
+      }
+
+      .service-top {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 14px;
+      }
+
+      .service-tag {
+        display: inline-block;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--burgundy);
+        background: var(--gold-soft);
+        padding: 4px 10px;
+        border-radius: 999px;
+        margin-bottom: 10px;
+      }
+
+      .service-title {
+        font-size: 22px;
+        font-weight: 700;
+        color: var(--burgundy);
+        line-height: 1.2;
+      }
+
+      .service-duration {
+        margin-top: 4px;
+        font-size: 14px;
+        color: var(--muted);
+      }
+
+      .service-desc {
+        margin-top: 10px;
+        font-size: 14.5px;
+        color: var(--ink);
+        opacity: 0.86;
+      }
+
+      .service-prices {
+        text-align: right;
+        flex-shrink: 0;
+      }
+
+      .price-pen {
+        font-size: 24px;
+        font-weight: 700;
+        color: var(--burgundy);
+        line-height: 1.1;
+      }
+
+      .price-usd {
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--muted);
+        margin-top: 3px;
+      }
+
+      .service-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding-top: 14px;
+        border-top: 1px solid rgba(238, 220, 182, 0.75);
+      }
+
+      .service-mode {
+        font-size: 12.5px;
+        color: var(--muted);
+      }
+
+      .btn-book {
+        background: var(--burgundy);
+        color: #fffaf0;
+        font-weight: 700;
+        font-size: 13px;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        padding: 10px 18px;
+        border-radius: 999px;
+        transition: background 0.2s, transform 0.2s;
+      }
+
+      .btn-book:hover {
+        background: var(--burgundy-dark);
+        transform: translateY(-1px);
+      }
+
+      /* -----------------------------------------
+         5. GALLERY ("SUS FOTITOS")
+      ----------------------------------------- */
+      .gallery-section {
+        padding: 20px 0 72px;
+      }
+
+      .gallery-head {
+        text-align: center;
+        margin-bottom: 28px;
+      }
+
+      .gallery-head h2 {
+        font-size: clamp(1.8rem, 3.6vw, 2.5rem);
+        font-weight: 700;
+        color: var(--burgundy);
+      }
+
+      .gallery-head p {
+        font-size: 15px;
+        color: var(--muted);
+        margin-top: 6px;
+      }
+
+      .gallery-grid {
+        display: grid;
+        grid-template-columns: 1.35fr 1fr 1fr;
+        gap: 16px;
+      }
+
+      .gallery-item {
+        border-radius: 22px;
+        overflow: hidden;
+        border: 1px solid var(--border);
+        aspect-ratio: 4 / 5;
+        background: var(--bg-soft);
+        box-shadow: var(--shadow-soft);
+      }
+
+      .gallery-item img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+      }
+
+      .gallery-item:hover img {
+        transform: scale(1.04);
+      }
+
+      /* -----------------------------------------
+         6. FOOTER
+      ----------------------------------------- */
+      footer {
+        background: var(--burgundy);
+        color: #fff5dc;
+        padding: 40px 20px;
+        text-align: center;
+      }
+
+      .footer-title {
+        font-size: 22px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+      }
+
+      .footer-sub {
+        font-size: 14px;
+        opacity: 0.82;
+        margin-top: 6px;
+      }
+
+      .footer-links {
+        margin-top: 18px;
+        display: flex;
+        justify-content: center;
+        gap: 18px;
+        font-size: 14px;
+        font-weight: 700;
+      }
+
+      .footer-links a {
+        color: #fce8a6;
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+
+      .footer-copy {
+        margin-top: 22px;
+        font-size: 12px;
+        opacity: 0.65;
+        letter-spacing: 0.08em;
+      }
+
+      /* -----------------------------------------
+         7. CHECKOUT / PAYMENT MODAL (PAYPAL + SOLES)
+      ----------------------------------------- */
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        background: rgba(34, 12, 8, 0.65);
+        backdrop-filter: blur(6px);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+      }
+
+      .modal-backdrop.open {
+        display: flex;
+      }
+
+      .modal {
+        background: #fffdf8;
+        color: var(--ink);
+        width: 100%;
+        max-width: 500px;
+        max-height: 92vh;
+        overflow-y: auto;
+        border-radius: 26px;
+        border: 1px solid var(--border);
+        padding: 28px 26px;
+        position: relative;
+        box-shadow: 0 28px 70px rgba(0, 0, 0, 0.35);
+      }
+
+      .modal-close {
+        position: absolute;
+        top: 16px;
+        right: 16px;
+        width: 34px;
+        height: 34px;
+        border-radius: 999px;
+        background: var(--bg-soft);
+        color: var(--burgundy);
+        font-size: 18px;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .modal-eyebrow {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+
+      .modal h3 {
+        font-size: 26px;
+        font-weight: 700;
+        color: var(--burgundy);
+        margin-top: 4px;
+      }
+
+      .modal-summary {
+        margin-top: 14px;
+        background: var(--bg-soft);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 14px 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .modal-summary strong {
+        display: block;
+        font-size: 16px;
+        color: var(--burgundy);
+      }
+
+      .modal-summary small {
+        font-size: 13px;
+        color: var(--muted);
+      }
+
+      .form-row {
+        margin-top: 14px;
+      }
+
+      .form-row label {
+        display: block;
+        font-size: 12.5px;
+        font-weight: 700;
+        color: var(--ink);
+        margin-bottom: 5px;
+      }
+
+      .form-row input {
+        width: 100%;
+        padding: 11px 14px;
+        border-radius: 12px;
+        border: 1.5px solid var(--border);
+        background: #ffffff;
+        font-family: inherit;
+        font-size: 14.5px;
+        color: var(--ink);
+        outline: none;
+      }
+
+      .form-row input:focus {
+        border-color: var(--burgundy);
+      }
+
+      .pay-tabs {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        margin-top: 20px;
+      }
+
+      .pay-tab {
+        padding: 11px 12px;
+        border-radius: 12px;
+        border: 1.5px solid var(--border);
+        background: #ffffff;
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--muted);
+        transition: all 0.2s;
+      }
+
+      .pay-tab.active {
+        background: var(--burgundy);
+        border-color: var(--burgundy);
+        color: #fffaf0;
+      }
+
+      .pay-panel {
+        margin-top: 16px;
+      }
+
+      .soles-box {
+        background: #fff7e1;
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 16px;
+        font-size: 14px;
+        color: var(--ink);
+      }
+
+      .soles-box p + p {
+        margin-top: 8px;
+      }
+
+      .success-box {
+        text-align: center;
+        padding: 20px 10px;
+      }
+
+      .success-box h4 {
+        font-size: 24px;
+        font-weight: 700;
+        color: var(--burgundy);
+        margin-top: 10px;
+      }
+
+      .success-box p {
+        font-size: 14.5px;
+        color: var(--muted);
+        margin-top: 8px;
+      }
+
+      /* Responsive */
+      @media (max-width: 820px) {
+        .hero-card {
+          grid-template-columns: 1fr;
+          padding: 24px;
+          gap: 24px;
+          text-align: center;
+        }
+
+        .profile-wrap {
+          max-width: 260px;
+          margin: 0 auto;
+        }
+
+        .hero-bio {
+          margin-left: auto;
+          margin-right: auto;
+        }
+
+        .hero-actions {
+          justify-content: center;
+        }
+
+        .services-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .gallery-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .section-banner {
+          height: 230px;
+        }
+
+        .section-banner-overlay {
+          padding: 22px;
+        }
+
+        .nav-links a:not(.nav-btn) {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 1. SPECIAL PROMO BANNER: ENERGÍA 2027 (fácil de ocultar en febrero) -->
+    <div id="promo-energia-2027" class="promo-2027">
+      <div class="promo-2027-inner">
+        <div class="promo-2027-copy">
+          <span class="promo-pill">✦ Especial hasta febrero</span>
+          <span class="promo-text">
+            <strong>Lectura Energía 2027:</strong> descubre las energías clave que guiarán tu nuevo año.
+          </span>
+        </div>
+        <button
+          type="button"
+          class="promo-cta"
+          onclick="openCheckout('energia-2027')"
+        >
+          Reservar Energía 2027 →
+        </button>
+      </div>
+    </div>
+
+    <!-- 2. SIMPLE HEADER -->
+    <header class="nav">
+      <div class="container nav-inner">
+        <a href="#inicio" class="brand">🌻 Fergis Marrero</a>
+        <nav class="nav-links">
+          <a href="#tarot">Tarot</a>
+          <a href="#astrologia">Astrología</a>
+          <a href="#galeria">Galería</a>
+          <a href="#tarot" class="nav-btn">Reservar sesión</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- 3. HERO / PROFILE (UNA SOLA FOTO DE PERFIL FÁCIL DE CAMBIAR) -->
+    <section id="inicio" class="hero">
+      <div class="container">
+        <div class="hero-card">
+          <div class="profile-wrap">
+            <!-- Para cambiar tu foto de perfil, solo reemplaza images/perfil.jpg -->
+            <img src="images/perfil.jpg" alt="Fergis Marrero — Tarot y Astrología" />
+          </div>
+
+          <div>
+            <span class="eyebrow">✦ Tarot y Astrología</span>
+            <h1>Fergis Marrero</h1>
+            <p class="hero-sub">Lecturas conscientes para iluminar tu camino</p>
+            <p class="hero-bio">
+              Un espacio cálido, cercano y claro para conectar con tu intuición a través del Tarot
+              y comprender tus ciclos con la Astrología. Todas las sesiones son 1:1 en vivo por
+              videollamada.
+            </p>
+
+            <div class="hero-actions">
+              <a href="#tarot" class="btn-primary">Ver sesiones de Tarot</a>
+              <a href="#astrologia" class="btn-secondary">Ver Astrología</a>
+            </div>
+
+            <div class="video-badge">
+              <span>💻</span>
+              <span><strong>Sesiones por videollamada</strong> · Atención internacional (Soles y USD)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. SECCIÓN 1: TAROT (PRIMERO!) -->
+    <section id="tarot" class="service-section">
+      <div class="container">
+        <div class="section-banner">
+          <img src="images/banner-tarot.jpg" alt="Banner de Tarot — Fergis Marrero" />
+          <div class="section-banner-overlay">
+            <span>✦ Lecturas 1:1</span>
+            <h2>Tarot</h2>
+            <p>Respuestas claras, guía amorosa y orientación práctica para el momento que estás viviendo.</p>
+          </div>
+        </div>
+
+        <div class="services-grid" id="tarot-grid"></div>
+      </div>
+    </section>
+
+    <!-- 5. SECCIÓN 2: ASTROLOGÍA (DESPUÉS!) -->
+    <section id="astrologia" class="service-section">
+      <div class="container">
+        <div class="section-banner">
+          <img src="images/banner-astrologia.png" alt="Banner de Astrología — Fergis Marrero" />
+          <div class="section-banner-overlay">
+            <span>✦ Mapa del Cielo</span>
+            <h2>Astrología</h2>
+            <p>Conoce tu carta natal, tus ciclos anuales, tránsitos planetarios y la energía de tus vínculos.</p>
+          </div>
+        </div>
+
+        <div class="services-grid" id="astro-grid"></div>
+      </div>
+    </section>
+
+    <!-- 6. GALERÍA ("SUS FOTITOS") -->
+    <section id="galeria" class="gallery-section">
+      <div class="container">
+        <div class="gallery-head">
+          <h2>Un vistazo a mis lecturas</h2>
+          <p>Sesiones cálidas y personalizadas desde mi mesa hasta tu pantalla 🌻</p>
+        </div>
+        <div class="gallery-grid">
+          <div class="gallery-item">
+            <img src="images/foto-estudio.jpg" alt="Fergis Marrero en sesión online de Tarot" />
+          </div>
+          <div class="gallery-item">
+            <img src="images/foto-sacerdotisa.jpg" alt="Fergis Marrero con La Suma Sacerdotisa" />
+          </div>
+          <div class="gallery-item">
+            <img src="images/foto-reina-bastos.jpg" alt="Fergis Marrero con girasol y Reina de Bastos" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. FOOTER -->
+    <footer>
+      <div class="container">
+        <div class="footer-title">Fergis Marrero</div>
+        <div class="footer-sub">Tarot y Astrología · Sesiones por videollamada</div>
+        <div class="footer-links">
+          <a href="https://instagram.com/fergismarrero" target="_blank" rel="noreferrer">Instagram</a>
+          <a href="https://tiktok.com/@fergismarrero" target="_blank" rel="noreferrer">TikTok</a>
+          <a href="#tarot">Tarot</a>
+          <a href="#astrologia">Astrología</a>
+        </div>
+        <div class="footer-copy">FERGIS MARRERO © 2026 · FERGISMARRERO.COM</div>
+      </div>
+    </footer>
+
+    <!-- 8. MODAL PASARELA DE PAGO (PAYPAL USD + YAPE/PLIN SOLES) -->
+    <div id="checkout-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal">
+        <button type="button" class="modal-close" onclick="closeCheckout()" aria-label="Cerrar">×</button>
+
+        <div id="checkout-form-view">
+          <div class="modal-eyebrow">Reserva tu sesión</div>
+          <h3 id="modal-title">Pasarela de pago</h3>
+
+          <div class="modal-summary">
+            <div>
+              <strong id="summary-name">Tarot</strong>
+              <small id="summary-duration">1 hora · Videollamada</small>
+            </div>
+            <div class="service-prices">
+              <div class="price-pen" id="summary-pen">S/ 120</div>
+              <div class="price-usd" id="summary-usd">USD 45</div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <label for="client-name">Tu nombre completo</label>
+            <input id="client-name" type="text" placeholder="Ej. María Fernanda" />
+          </div>
+          <div class="form-row">
+            <label for="client-contact">Tu correo o Instagram (@usuario)</label>
+            <input id="client-contact" type="text" placeholder="Ej. maria@correo.com o @maria.f" />
+          </div>
+
+          <div class="pay-tabs">
+            <button type="button" id="tab-paypal" class="pay-tab active" onclick="switchPayMethod('paypal')">
+              PayPal / Tarjeta (USD)
+            </button>
+            <button type="button" id="tab-soles" class="pay-tab" onclick="switchPayMethod('soles')">
+              Yape / Plin (Soles)
+            </button>
+          </div>
+
+          <div id="panel-paypal" class="pay-panel">
+            <div id="paypal-button-container"></div>
+            <p style="font-size: 12px; color: var(--muted); text-align: center; margin-top: 8px;">
+              Pago seguro procesado por PayPal. Al completar tu pago coordinaremos tu horario.
+            </p>
+          </div>
+
+          <div id="panel-soles" class="pay-panel" style="display: none;">
+            <div class="soles-box">
+              <p>
+                <strong>Monto a transferir:</strong> <span id="soles-amount">S/ 120</span>
+              </p>
+              <p>
+                Si estás en Perú, puedes pagar por <strong>Yape, Plin o transferencia bancaria</strong>.
+                Escríbeme por Instagram enviando el servicio que elegiste para pasarte los datos y
+                agendar tu videollamada enseguida.
+              </p>
+              <div style="margin-top: 14px;">
+                <a
+                  id="soles-dm-link"
+                  href="https://instagram.com/fergismarrero"
+                  target="_blank"
+                  rel="noreferrer"
+                  class="btn-primary"
+                  style="width: 100%;"
+                >
+                  Coordinar pago en Soles por Instagram →
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="checkout-success-view" class="success-box" style="display: none;">
+          <div style="font-size: 42px;">🌻</div>
+          <h4>¡Pago recibido con éxito!</h4>
+          <p id="success-message"></p>
+          <div style="margin-top: 22px;">
+            <button type="button" class="btn-primary" onclick="closeCheckout()">
+              Volver a la web
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // =========================================================
+      // CONFIGURACIÓN RÁPIDA DE FERGIS
+      // En febrero, cambia SHOW_ENERGIA_2027 a false para quitar el banner y servicio
+      // =========================================================
+      const SHOW_ENERGIA_2027 = true;
+      const PAYPAL_CLIENT_ID =
+        'AeJ8uX9_o3dFqKvRHpojmxGAuCURA5yDhddR4Bv8TQmKy8Baeiz-SwG6I2KMtFRRzVyJxInXloFYsVp2';
+
+      const SERVICES = [
+        // TAROT (primero!)
+        {
+          id: 'tarot',
+          category: 'tarot',
+          title: 'Tarot',
+          duration: '1 hora · Videollamada',
+          pen: 120,
+          usd: 45,
+          tag: 'Más solicitada',
+          description:
+            'Lectura completa de Tarot en vivo para resolver tus dudas, explorar tus caminos y recibir claridad en amor, trabajo o procesos personales.',
+        },
+        {
+          id: 'energia-2027',
+          category: 'tarot',
+          title: 'Lectura Especial: Energía 2027',
+          duration: '1 hora · Videollamada',
+          pen: 120,
+          usd: 45,
+          tag: 'Especial hasta febrero',
+          featured: true,
+          seasonal2027: true,
+          description:
+            'Lectura especial de apertura de año para conocer las energías, aprendizajes y oportunidades que te acompañarán durante el 2027.',
+        },
+
+        // ASTROLOGÍA (después!)
+        {
+          id: 'big-three',
+          category: 'astrologia',
+          title: 'Big Three (Sol, Ascendente, Luna)',
+          duration: '1 hora · Videollamada',
+          pen: 120,
+          usd: 45,
+          description:
+            'Explora los tres pilares esenciales de tu carta natal: tu identidad solar, tu mundo emocional lunar y tu camino de vida ascendente.',
+        },
+        {
+          id: 'carta-natal',
+          category: 'astrologia',
+          title: 'Carta Natal',
+          duration: '2 horas · Videollamada',
+          pen: 250,
+          usd: 85,
+          tag: 'Lectura profunda',
+          description:
+            'Lectura integral de tu mapa astral completo: talentos, retos, propósito, vínculos y dinámica de tus planetas y casas.',
+        },
+        {
+          id: 'carta-natal-infantil',
+          category: 'astrologia',
+          title: 'Carta Natal Infantil',
+          duration: '2 horas · Videollamada',
+          pen: 250,
+          usd: 85,
+          description:
+            'Una guía amorosa para madres y padres que desean comprender las necesidades emocionales, dones y naturaleza única de sus peques.',
+        },
+        {
+          id: 'revolucion-solar',
+          category: 'astrologia',
+          title: 'Revolución Solar',
+          duration: '1 hora 30 min · Videollamada',
+          pen: 250,
+          usd: 85,
+          description:
+            'El mapa energético de tu nuevo año personal, de cumpleaños a cumpleaños: focos principales, oportunidades y aprendizajes.',
+        },
+        {
+          id: 'transitos',
+          category: 'astrologia',
+          title: 'Tránsitos Astrológicos',
+          duration: '1 hora 30 min · Videollamada',
+          pen: 250,
+          usd: 85,
+          description:
+            'Revisión de los movimientos planetarios actuales sobre tu carta natal para navegar cambios, eclipses y decisiones con claridad.',
+        },
+        {
+          id: 'sinastria',
+          category: 'astrologia',
+          title: 'Sinastría de Pareja / Carta Compuesta',
+          duration: '2 horas · Videollamada',
+          pen: 300,
+          usd: 100,
+          description:
+            'Análisis profundo de la dinámica entre dos cartas: compatibilidad, aprendizajes compartidos y el propósito del vínculo.',
+        },
+      ];
+
+      let activeService = null;
+      let paypalSdkLoaded = false;
+
+      function renderServices() {
+        const promoBanner = document.getElementById('promo-energia-2027');
+        if (!SHOW_ENERGIA_2027 && promoBanner) {
+          promoBanner.style.display = 'none';
+        }
+
+        const tarotGrid = document.getElementById('tarot-grid');
+        const astroGrid = document.getElementById('astro-grid');
+        tarotGrid.innerHTML = '';
+        astroGrid.innerHTML = '';
+
+        SERVICES.forEach((srv) => {
+          if (srv.seasonal2027 && !SHOW_ENERGIA_2027) return;
+
+          const card = document.createElement('article');
+          card.className = 'service-card' + (srv.featured ? ' featured' : '');
+          card.innerHTML = `
+            <div>
+              ${srv.tag ? `<span class="service-tag">✦ ${srv.tag}</span>` : ''}
+              <div class="service-top">
+                <div>
+                  <h3 class="service-title">${srv.title}</h3>
+                  <div class="service-duration">${srv.duration}</div>
+                </div>
+                <div class="service-prices">
+                  <div class="price-pen">S/ ${srv.pen}</div>
+                  <div class="price-usd">USD ${srv.usd}</div>
+                </div>
+              </div>
+              <p class="service-desc">${srv.description}</p>
+            </div>
+            <div class="service-footer">
+              <span class="service-mode">💻 Sesión por videollamada</span>
+              <button type="button" class="btn-book" onclick="openCheckout('${srv.id}')">
+                Reservar y pagar
+              </button>
+            </div>
+          `;
+
+          if (srv.category === 'tarot') {
+            tarotGrid.appendChild(card);
+          } else {
+            astroGrid.appendChild(card);
+          }
+        });
+      }
+
+      function loadPayPalSdk(callback) {
+        if (window.paypal) {
+          callback();
+          return;
+        }
+        if (paypalSdkLoaded) {
+          const wait = setInterval(() => {
+            if (window.paypal) {
+              clearInterval(wait);
+              callback();
+            }
+          }, 150);
+          return;
+        }
+        paypalSdkLoaded = true;
+        const script = document.createElement('script');
+        script.src = `https://www.paypal.com/sdk/js?client-id=${PAYPAL_CLIENT_ID}&currency=USD`;
+        script.onload = callback;
+        document.body.appendChild(script);
+      }
+
+      function renderPayPalButtons() {
+        const container = document.getElementById('paypal-button-container');
+        container.innerHTML = '';
+        if (!activeService) return;
+
+        loadPayPalSdk(() => {
+          if (!window.paypal || !activeService) return;
+          container.innerHTML = '';
+          window.paypal
+            .Buttons({
+              style: {
+                layout: 'vertical',
+                color: 'gold',
+                shape: 'pill',
+                label: 'paypal',
+              },
+              createOrder: function (_data, actions) {
+                const name = document.getElementById('client-name').value.trim();
+                const contact = document.getElementById('client-contact').value.trim();
+                const note = [name, contact].filter(Boolean).join(' · ');
+                return actions.order.create({
+                  purchase_units: [
+                    {
+                      description: `Fergis Marrero — ${activeService.title}${note ? ' (' + note + ')' : ''}`,
+                      amount: {
+                        value: activeService.usd.toFixed(2),
+                        currency_code: 'USD',
+                      },
+                    },
+                  ],
+                });
+              },
+              onApprove: function (_data, actions) {
+                return actions.order.capture().then(function (details) {
+                  const payerName =
+                    details?.payer?.name?.given_name ||
+                    document.getElementById('client-name').value.trim() ||
+                    'gracias';
+                  document.getElementById('checkout-form-view').style.display = 'none';
+                  document.getElementById('checkout-success-view').style.display = 'block';
+                  document.getElementById('success-message').textContent =
+                    `¡Gracias, ${payerName}! Tu reserva para "${activeService.title}" (USD ${activeService.usd}) quedó confirmada. En breve nos pondremos en contacto para agendar tu videollamada.`;
+                });
+              },
+              onError: function (err) {
+                console.error('PayPal Error:', err);
+                alert('Hubo un problema al procesar el pago con PayPal. Intenta nuevamente.');
+              },
+            })
+            .render('#paypal-button-container');
+        });
+      }
+
+      function openCheckout(serviceId) {
+        const srv = SERVICES.find((s) => s.id === serviceId);
+        if (!srv) return;
+        activeService = srv;
+
+        document.getElementById('checkout-form-view').style.display = 'block';
+        document.getElementById('checkout-success-view').style.display = 'none';
+        document.getElementById('summary-name').textContent = srv.title;
+        document.getElementById('summary-duration').textContent = srv.duration;
+        document.getElementById('summary-pen').textContent = `S/ ${srv.pen}`;
+        document.getElementById('summary-usd').textContent = `USD ${srv.usd}`;
+        document.getElementById('soles-amount').textContent = `S/ ${srv.pen}`;
+
+        switchPayMethod('paypal');
+        document.getElementById('checkout-modal').classList.add('open');
+        document.body.style.overflow = 'hidden';
+        renderPayPalButtons();
+      }
+
+      function closeCheckout() {
+        document.getElementById('checkout-modal').classList.remove('open');
+        document.body.style.overflow = '';
+      }
+
+      function switchPayMethod(method) {
+        const isPaypal = method === 'paypal';
+        document.getElementById('tab-paypal').classList.toggle('active', isPaypal);
+        document.getElementById('tab-soles').classList.toggle('active', !isPaypal);
+        document.getElementById('panel-paypal').style.display = isPaypal ? 'block' : 'none';
+        document.getElementById('panel-soles').style.display = isPaypal ? 'none' : 'block';
+      }
+
+      document.getElementById('checkout-modal').addEventListener('click', function (e) {
+        if (e.target === this) closeCheckout();
+      });
+
+      renderServices();
+    </script>
+  </body>
+</html>
