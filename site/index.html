@@ -394,6 +394,9 @@
       .service-card.featured {
         background: linear-gradient(145deg, #fffbf0 0%, #fff1c7 100%);
         border: 1.5px solid #d9a43c;
+      }
+
+      .service-card.featured.wide {
         grid-column: 1 / -1;
       }
 
@@ -1572,6 +1575,19 @@
             'Lectura completa de Tarot en vivo para resolver tus dudas, explorar tus caminos y recibir claridad en amor, trabajo o procesos personales.',
         },
         {
+          id: 'energia-2027',
+          category: 'tarot',
+          title: 'Lectura Especial: Energía 2027',
+          duration: '1 hora · Videollamada',
+          pen: 120,
+          usd: 45,
+          tag: 'Especial hasta febrero',
+          featured: true,
+          seasonal2027: true,
+          description:
+            'Lectura especial de apertura de año para conocer las energías, aprendizajes y oportunidades que te acompañarán durante el 2027.',
+        },
+        {
           id: 'guia-2027',
           category: 'astrologia',
           isDigital: true,
@@ -1678,7 +1694,7 @@
           const btnText = srv.isDigital ? 'Comprar guía PDF' : 'Reservar y pagar';
 
           const card = document.createElement('article');
-          card.className = 'service-card' + (srv.featured ? ' featured' : '');
+          card.className = 'service-card' + (srv.featured ? ' featured' : '') + (srv.isDigital ? ' wide' : '');
           card.innerHTML = `
             <div>
               ${srv.tag ? `<span class="service-tag">✦ ${srv.tag}</span>` : ''}
