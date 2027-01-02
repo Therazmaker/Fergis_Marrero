@@ -1364,8 +1364,18 @@
           <div style="font-size: 42px;">🌻</div>
           <h4>¡Pago recibido con éxito!</h4>
           <p id="success-message"></p>
-          <div style="margin-top: 22px;">
-            <button type="button" class="btn-primary" onclick="closeCheckout()">
+          <div style="margin-top: 22px; display: flex; flex-direction: column; gap: 10px;">
+            <a
+              id="success-wa-link"
+              href="https://wa.me/51907671044"
+              target="_blank"
+              rel="noreferrer"
+              class="btn-primary"
+              style="width: 100%; background: #25D366; color: #fff;"
+            >
+              💬 Escribir por WhatsApp para agendar →
+            </a>
+            <button type="button" class="btn-secondary" style="width: 100%;" onclick="closeCheckout()">
               Volver a la web
             </button>
           </div>
@@ -1721,14 +1731,35 @@
               },
               onApprove: function (_data, actions) {
                 return actions.order.capture().then(function (details) {
-                  const payerName =
-                    details?.payer?.name?.given_name ||
-                    document.getElementById('client-name').value.trim() ||
-                    'gracias';
+                  const inputName = document.getElementById('client-name').value.trim();
+                  const inputContact = document.getElementById('client-contact').value.trim();
+                  const payerGiven = details?.payer?.name?.given_name || '';
+                  const payerSurname = details?.payer?.name?.surname || '';
+                  const payerFull = [payerGiven, payerSurname].filter(Boolean).join(' ');
+                  const displayName = inputName || payerGiven || 'gracias';
+                  const fullName = inputName || payerFull || '';
+                  const contact = inputContact || details?.payer?.email_address || '';
+                  const orderId = details?.id || '';
+
+                  const waLines = [
+                    `Hola Fergis 🌻 Acabo de completar mi pago por PayPal para reservar mi sesión.`,
+                    `• Servicio: ${activeService.title}`,
+                    `• Monto pagado: USD ${activeService.usd}`,
+                  ];
+                  if (fullName) waLines.push(`• Nombre: ${fullName}`);
+                  if (contact) waLines.push(`• Contacto: ${contact}`);
+                  if (orderId) waLines.push(`• ID de pago PayPal: ${orderId}`);
+                  waLines.push('', 'Quedo atenta para coordinar fecha y hora de la videollamada 💛');
+
+                  const waLink = document.getElementById('success-wa-link');
+                  if (waLink) {
+                    waLink.href = `https://wa.me/51907671044?text=${encodeURIComponent(waLines.join('\n'))}`;
+                  }
+
                   document.getElementById('checkout-form-view').style.display = 'none';
                   document.getElementById('checkout-success-view').style.display = 'block';
                   document.getElementById('success-message').textContent =
-                    `¡Gracias, ${payerName}! Tu reserva para "${activeService.title}" (USD ${activeService.usd}) quedó confirmada. En breve nos pondremos en contacto para agendar tu videollamada.`;
+                    `¡Gracias, ${displayName}! Tu reserva para "${activeService.title}" (USD ${activeService.usd}) quedó confirmada. Toca el botón de abajo para escribirme por WhatsApp y agendar tu videollamada.`;
                 });
               },
               onError: function (err) {
