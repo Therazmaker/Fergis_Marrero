@@ -512,15 +512,16 @@
 
       .gallery-grid {
         display: grid;
-        grid-template-columns: 1.35fr 1fr 1fr;
+        grid-template-columns: 0.78fr 1.68fr 0.78fr;
         gap: 16px;
+        align-items: stretch;
       }
 
       .gallery-item {
         border-radius: 22px;
         overflow: hidden;
         border: 1px solid var(--border);
-        aspect-ratio: 4 / 5;
+        height: 410px;
         background: var(--bg-soft);
         box-shadow: var(--shadow-soft);
       }
@@ -529,45 +530,201 @@
         width: 100%;
         height: 100%;
         object-fit: cover;
+        object-position: center;
         transition: transform 0.5s ease;
       }
 
       .gallery-item:hover img {
-        transform: scale(1.04);
+        transform: scale(1.03);
       }
 
       /* -----------------------------------------
-         6. FOOTER
+         5B. ENTRE GIRASOLES (COMUNIDAD)
+      ----------------------------------------- */
+      .community-section {
+        padding: 12px 0 64px;
+      }
+
+      .community-card {
+        background: linear-gradient(125deg, #5d1910 0%, #7d2518 60%, #98381d 100%);
+        color: #fff8e7;
+        border-radius: var(--radius-xl);
+        padding: 46px 36px;
+        text-align: center;
+        box-shadow: 0 20px 55px rgba(110, 31, 20, 0.16);
+        border: 1px solid rgba(252, 232, 166, 0.28);
+      }
+
+      .community-eyebrow {
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: #fce8a6;
+      }
+
+      .community-card h2 {
+        font-size: clamp(2rem, 4vw, 2.9rem);
+        font-weight: 700;
+        margin-top: 8px;
+        color: #fffaf0;
+      }
+
+      .community-card p {
+        max-width: 600px;
+        margin: 14px auto 26px;
+        font-size: 16px;
+        color: rgba(255, 248, 231, 0.9);
+      }
+
+      .btn-gold {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        background: #fce8a6;
+        color: #4f140c;
+        font-weight: 700;
+        font-size: 14px;
+        letter-spacing: 0.05em;
+        padding: 13px 28px;
+        border-radius: 999px;
+        transition: transform 0.2s, background 0.2s;
+      }
+
+      .btn-gold:hover {
+        background: #ffffff;
+        transform: translateY(-2px);
+      }
+
+      /* -----------------------------------------
+         5C. TESTIMONIOS
+      ----------------------------------------- */
+      .testimonials-section {
+        padding: 10px 0 72px;
+      }
+
+      .testimonials-head {
+        text-align: center;
+        margin-bottom: 30px;
+      }
+
+      .testimonials-head span {
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--burgundy);
+        background: var(--gold-soft);
+        padding: 5px 14px;
+        border-radius: 999px;
+      }
+
+      .testimonials-head h2 {
+        font-size: clamp(1.85rem, 3.6vw, 2.6rem);
+        font-weight: 700;
+        color: var(--burgundy);
+        margin-top: 12px;
+      }
+
+      .testimonials-head p {
+        font-size: 15px;
+        color: var(--muted);
+        max-width: 560px;
+        margin: 8px auto 0;
+      }
+
+      .testimonials-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .testimonial-card {
+        background: #ffffff;
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        padding: 22px 24px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 14px;
+        box-shadow: 0 10px 30px rgba(110, 31, 20, 0.05);
+      }
+
+      .testimonial-card p {
+        font-size: 15px;
+        line-height: 1.6;
+        color: var(--ink);
+      }
+
+      .testimonial-author {
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--burgundy);
+      }
+
+      /* -----------------------------------------
+         6. FOOTER (REDES, CONTACTO, LEGAL)
       ----------------------------------------- */
       footer {
         background: var(--burgundy);
         color: #fff5dc;
-        padding: 40px 20px;
-        text-align: center;
+        padding: 52px 20px 32px;
+      }
+
+      .footer-grid {
+        display: grid;
+        grid-template-columns: 1.3fr 1fr 1fr 1fr;
+        gap: 28px;
+        text-align: left;
+        padding-bottom: 30px;
+        border-bottom: 1px solid rgba(252, 232, 166, 0.22);
       }
 
       .footer-title {
         font-size: 22px;
         font-weight: 700;
         letter-spacing: 0.04em;
+        color: #fce8a6;
       }
 
       .footer-sub {
         font-size: 14px;
-        opacity: 0.82;
-        margin-top: 6px;
+        opacity: 0.85;
+        margin-top: 8px;
+        line-height: 1.6;
       }
 
-      .footer-links {
-        margin-top: 18px;
-        display: flex;
-        justify-content: center;
-        gap: 18px;
-        font-size: 14px;
+      .footer-col h4 {
+        font-size: 12px;
         font-weight: 700;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: #fce8a6;
+        margin-bottom: 12px;
       }
 
-      .footer-links a {
+      .footer-col ul {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+        font-size: 14.5px;
+      }
+
+      .footer-col a,
+      .footer-col button {
+        color: #fff6e0;
+        text-align: left;
+        font-size: 14.5px;
+        opacity: 0.9;
+        transition: opacity 0.2s, color 0.2s;
+      }
+
+      .footer-col a:hover,
+      .footer-col button:hover {
+        opacity: 1;
         color: #fce8a6;
         text-decoration: underline;
         text-underline-offset: 4px;
@@ -575,9 +732,58 @@
 
       .footer-copy {
         margin-top: 22px;
-        font-size: 12px;
-        opacity: 0.65;
-        letter-spacing: 0.08em;
+        font-size: 12.5px;
+        opacity: 0.7;
+        letter-spacing: 0.06em;
+        text-align: center;
+      }
+
+      /* Legal & Reclamaciones Form styling inside modals */
+      .legal-body {
+        margin-top: 16px;
+        font-size: 14.5px;
+        line-height: 1.65;
+        color: var(--ink);
+      }
+
+      .legal-body h4 {
+        font-size: 15px;
+        font-weight: 700;
+        color: var(--burgundy);
+        margin: 18px 0 6px;
+      }
+
+      .legal-body ul {
+        padding-left: 18px;
+        margin: 8px 0;
+      }
+
+      .legal-body li {
+        margin-bottom: 8px;
+      }
+
+      .form-two-col {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+
+      .form-row select,
+      .form-row textarea {
+        width: 100%;
+        padding: 11px 14px;
+        border-radius: 12px;
+        border: 1.5px solid var(--border);
+        background: #ffffff;
+        font-family: inherit;
+        font-size: 14.5px;
+        color: var(--ink);
+        outline: none;
+      }
+
+      .form-row textarea {
+        min-height: 76px;
+        resize: vertical;
       }
 
       /* -----------------------------------------
@@ -785,6 +991,21 @@
           grid-template-columns: 1fr;
         }
 
+        .gallery-item {
+          height: auto;
+          aspect-ratio: 4 / 5;
+        }
+
+        .gallery-item.wide-center {
+          aspect-ratio: 4 / 3;
+        }
+
+        .testimonials-grid,
+        .footer-grid,
+        .form-two-col {
+          grid-template-columns: 1fr;
+        }
+
         .section-banner {
           height: 230px;
         }
@@ -807,7 +1028,9 @@
         <nav class="nav-links">
           <a href="#tarot">Tarot</a>
           <a href="#astrologia">Astrología</a>
-          <a href="#galeria">Galería</a>
+          <a href="#entre-girasoles">Entre Girasoles</a>
+          <a href="#testimonios">Testimonios</a>
+          <a href="#contacto">Contacto</a>
           <a href="#tarot" class="nav-btn">Reservar sesión</a>
         </nav>
       </div>
@@ -893,19 +1116,19 @@
       </div>
     </section>
 
-    <!-- 6. GALERÍA ("SUS FOTITOS") -->
+    <!-- 6. GALERÍA ("SUS FOTITOS" — FOTO AMARILLA ALARGADITA EN EL CENTRO) -->
     <section id="galeria" class="gallery-section">
       <div class="container">
         <div class="gallery-head">
-          <h2>Un vistazo a mis lecturas</h2>
-          <p>Sesiones cálidas y personalizadas desde mi mesa hasta tu pantalla 🌻</p>
+          <h2>Tu historia también merece ser escuchada con calma, claridad y luz</h2>
+          <p>Un espacio seguro para volver a ti 🌻</p>
         </div>
         <div class="gallery-grid">
           <div class="gallery-item">
-            <img src="images/foto-estudio.jpg" alt="Fergis Marrero en sesión online de Tarot" />
-          </div>
-          <div class="gallery-item">
             <img src="images/foto-sacerdotisa.jpg" alt="Fergis Marrero con La Suma Sacerdotisa" />
+          </div>
+          <div class="gallery-item wide-center">
+            <img src="images/foto-estudio.jpg" alt="Fergis Marrero en sesión online de Tarot" />
           </div>
           <div class="gallery-item">
             <img src="images/foto-reina-bastos.jpg" alt="Fergis Marrero con girasol y Reina de Bastos" />
@@ -914,17 +1137,142 @@
       </div>
     </section>
 
-    <!-- 7. FOOTER -->
-    <footer>
+    <!-- 6B. ENTRE GIRASOLES (COMUNIDAD) -->
+    <section id="entre-girasoles" class="community-section">
       <div class="container">
-        <div class="footer-title">Fergis Marrero</div>
-        <div class="footer-sub">Tarot y Astrología · Sesiones por videollamada</div>
-        <div class="footer-links">
-          <a href="https://instagram.com/fergismarrero" target="_blank" rel="noreferrer">Instagram</a>
-          <a href="https://tiktok.com/@fergismarrero" target="_blank" rel="noreferrer">TikTok</a>
-          <a href="#tarot">Tarot</a>
-          <a href="#astrologia">Astrología</a>
+        <div class="community-card">
+          <div class="community-eyebrow">Comunidad</div>
+          <h2>🌻 Entre Girasoles 🌻</h2>
+          <p>
+            Un espacio donde seguimos este proceso juntas. Reflexiones, guía cercana y
+            acompañamiento más directo para sostenerte en lo que estás viviendo. 💛
+          </p>
+          <a
+            href="https://chat.whatsapp.com/IuwwkHwrhcnJ3jFmQKiwkC"
+            target="_blank"
+            rel="noreferrer"
+            class="btn-gold"
+          >
+            👉 Unirme a la comunidad 🌻
+          </a>
         </div>
+      </div>
+    </section>
+
+    <!-- 6C. TESTIMONIOS -->
+    <section id="testimonios" class="testimonials-section">
+      <div class="container">
+        <div class="testimonials-head">
+          <span>✦ Testimonios</span>
+          <h2>Lo que dicen mis chicas sobre sus sesiones</h2>
+          <p>
+            Estos son algunos de los mensajitos que mis consultantes me envían para expresar cómo
+            se sintieron con sus lecturas.
+          </p>
+        </div>
+
+        <div class="testimonials-grid">
+          <article class="testimonial-card">
+            <p>“Me sentí muy bien con Fer. Tiene una forma muy linda de contener, de dar paz y de ayudarte a ver todo con más claridad. Salí de la sesión mucho más tranquila.”</p>
+            <div class="testimonial-author">— Cataleya M.</div>
+          </article>
+          <article class="testimonial-card">
+            <p>“Fergis me ayudó a entender lo que estaba viviendo sin sentirme juzgada. Su apoyo y su manera de explicarme las cosas me dieron mucha calma y muchísimo soporte emocional.”</p>
+            <div class="testimonial-author">— Camila R.</div>
+          </article>
+          <article class="testimonial-card">
+            <p>“Con Fergirasol sentí algo muy especial, como si estuviera hablando con una hermana. Me dio luz, apoyo y palabras que realmente necesitaba escuchar en ese momento.”</p>
+            <div class="testimonial-author">— Lucía P.</div>
+          </article>
+          <article class="testimonial-card">
+            <p>“Gracias por guiarme con tanta calidez. Todo se sintió humano, amoroso y muy claro. Me ayudaste a ordenarme por dentro y a sentirme sostenida de una manera muy bonita.”</p>
+            <div class="testimonial-author">— Daniela S.</div>
+          </article>
+          <article class="testimonial-card">
+            <p>“Lo que más valoro es la contención que encontré contigo. No sentí solo una lectura, sentí compañía, paz y una presencia muy amorosa que me ayudó a atravesar lo que estaba pasando.”</p>
+            <div class="testimonial-author">— Valeria T.</div>
+          </article>
+          <article class="testimonial-card">
+            <p>“Mi sesión de tarot me dio una calma que necesitaba muchísimo. Llegué con ansiedad y me fui con más paz, respuestas claras y la sensación de que todo podía acomodarse dentro de mí.”</p>
+            <div class="testimonial-author">— Sofía L.</div>
+          </article>
+          <article class="testimonial-card">
+            <p>“La sesión de carta natal me ayudó muchísimo con temas del trabajo y de mi pareja. Todo cobró sentido. Sentí claridad, apoyo y una guía muy amorosa para saber por dónde seguir.”</p>
+            <div class="testimonial-author">— Yulimar G.</div>
+          </article>
+          <article class="testimonial-card">
+            <p>“El acompañamiento emocional ha sido un regalo para mí. Con tu soporte empecé a mirarme con más amor, a darme más paciencia y a sentirme acompañada en un proceso que antes vivía muy sola.”</p>
+            <div class="testimonial-author">— Fernanda C.</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. FOOTER (REDES, CONTACTO WHATSAPP/CORREO, TÉRMINOS Y LIBRO DE RECLAMACIONES) -->
+    <footer id="contacto">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-title">🌻 Fergis Marrero</div>
+            <p class="footer-sub">
+              Tarot y Astrología · Sesiones 1:1 por videollamada. Un espacio seguro para volver a ti.
+            </p>
+          </div>
+
+          <div class="footer-col">
+            <h4>Redes Sociales</h4>
+            <ul>
+              <li>
+                <a href="https://www.instagram.com/fergismarrero/" target="_blank" rel="noreferrer">
+                  Instagram · @fergismarrero
+                </a>
+              </li>
+              <li>
+                <a href="https://www.tiktok.com/@fergismarrero" target="_blank" rel="noreferrer">
+                  TikTok · @fergismarrero
+                </a>
+              </li>
+              <li>
+                <a href="https://chat.whatsapp.com/IuwwkHwrhcnJ3jFmQKiwkC" target="_blank" rel="noreferrer">
+                  Comunidad Entre Girasoles
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>Contacto</h4>
+            <ul>
+              <li>
+                <a href="https://wa.me/51907671044" target="_blank" rel="noreferrer">
+                  WhatsApp · +51 907 671 044
+                </a>
+              </li>
+              <li>
+                <a href="mailto:girasol@fergismarrero.com">
+                  Correo · girasol@fergismarrero.com
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>Legal</h4>
+            <ul>
+              <li>
+                <button type="button" onclick="openModal('terminos-modal')">
+                  🌻 Términos y Condiciones
+                </button>
+              </li>
+              <li>
+                <button type="button" onclick="openModal('reclamaciones-modal')">
+                  📖 Libro de Reclamaciones
+                </button>
+              </li>
+            </ul>
+          </div>
+        </div>
+
         <div class="footer-copy">FERGIS MARRERO © 2026 · FERGISMARRERO.COM</div>
       </div>
     </footer>
@@ -980,36 +1328,201 @@
                 <strong>Monto a transferir:</strong> <span id="soles-amount">S/ 120</span>
               </p>
               <p>
-                Si estás en Perú, puedes pagar por <strong>Yape, Plin o transferencia bancaria</strong>.
-                Escríbeme por Instagram enviando el servicio que elegiste para pasarte los datos y
-                agendar tu videollamada enseguida.
+                Realiza el <strong>Yape</strong> al número <strong>907 671 044</strong> a nombre de
+                <strong>Fergis Marrero</strong> y envíame la captura por WhatsApp para confirmar y
+                agendar tu videollamada.
               </p>
               <div style="margin-top: 14px;">
                 <a
-                  id="soles-dm-link"
-                  href="https://instagram.com/fergismarrero"
+                  id="soles-wa-link"
+                  href="https://wa.me/51907671044"
                   target="_blank"
                   rel="noreferrer"
                   class="btn-primary"
-                  style="width: 100%;"
+                  style="width: 100%; background: #25D366; color: #fff;"
                 >
-                  Coordinar pago en Soles por Instagram →
+                  💬 Enviar captura por WhatsApp →
                 </a>
               </div>
             </div>
           </div>
+
+          <p style="font-size: 12px; color: var(--muted); text-align: center; margin-top: 14px;">
+            Al reservar aceptas los
+            <button
+              type="button"
+              onclick="openModal('terminos-modal')"
+              style="color: var(--burgundy); font-weight: 700; text-decoration: underline;"
+            >
+              Términos y Condiciones
+            </button>
+            del servicio.
+          </p>
         </div>
 
         <div id="checkout-success-view" class="success-box" style="display: none;">
           <div style="font-size: 42px;">🌻</div>
           <h4>¡Pago recibido con éxito!</h4>
           <p id="success-message"></p>
-          <div style="margin-top: 22px;">
-            <button type="button" class="btn-primary" onclick="closeCheckout()">
+          <div style="margin-top: 22px; display: flex; flex-direction: column; gap: 10px;">
+            <a
+              id="success-wa-link"
+              href="https://wa.me/51907671044"
+              target="_blank"
+              rel="noreferrer"
+              class="btn-primary"
+              style="width: 100%; background: #25D366; color: #fff;"
+            >
+              💬 Escribir por WhatsApp para agendar →
+            </a>
+            <button type="button" class="btn-secondary" style="width: 100%;" onclick="closeCheckout()">
               Volver a la web
             </button>
           </div>
         </div>
+      </div>
+    </div>
+
+    <!-- 9. MODAL TÉRMINOS Y CONDICIONES -->
+    <div id="terminos-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Términos y Condiciones">
+      <div class="modal" style="max-width: 620px;">
+        <button type="button" class="modal-close" onclick="closeModal('terminos-modal')" aria-label="Cerrar">×</button>
+        <div class="modal-eyebrow">Fergis Marrero</div>
+        <h3>🌻 Términos y Condiciones</h3>
+        <div class="legal-body">
+          <h4>✨ Naturaleza del servicio</h4>
+          <p>
+            Los servicios ofrecidos corresponden a acompañamientos de carácter astrológico, espiritual
+            y de guía emocional. Están orientados a brindarte claridad, contención y acompañamiento en
+            tu proceso personal.
+          </p>
+          <p style="margin-top: 8px;">
+            ⚠️ Estos servicios no sustituyen la terapia psicológica, psiquiátrica ni médica, sino que
+            pueden complementarla desde un enfoque emocional y espiritual.
+          </p>
+
+          <h4>💛 Sobre la reserva y el pago</h4>
+          <p>
+            La sesión se considera agendada una vez realizado el pago correspondiente. Al reservar,
+            estás separando un espacio exclusivo destinado para ti. Por ello, agradezco profundamente tu
+            compromiso y respeto por el tiempo acordado.
+          </p>
+
+          <h4>⏰ Puntualidad</h4>
+          <p>
+            Se considera un tiempo de espera máximo de 10 minutos desde la hora agendada. Pasado ese
+            tiempo, la sesión se dará por realizada y no podrá ser recuperada.
+          </p>
+
+          <h4>🔁 Reprogramaciones</h4>
+          <p>
+            Si necesitas reprogramar tu sesión, puedes hacerlo con un mínimo de 24 horas de
+            anticipación. Esto permite reorganizar el espacio y ofrecer ese horario a otra persona. Las
+            reprogramaciones están sujetas a disponibilidad dentro de la misma semana.
+          </p>
+
+          <h4>🚫 Política de no devolución</h4>
+          <p>
+            Todos los servicios realizados y pagos efectuados no son reembolsables. Esto se debe a que
+            cada sesión implica una reserva de tiempo, energía y preparación previa. Agradezco tu
+            comprensión y respeto por este espacio.
+          </p>
+
+          <h4>🌙 Sobre los servicios</h4>
+          <ul>
+            <li><strong>🔮 Tarot:</strong> Brinda una guía clara sobre situaciones actuales, decisiones y procesos emocionales. No predice el futuro de forma determinante, sino que orienta desde la energía disponible.</li>
+            <li><strong>🌙 Carta natal:</strong> Interpretación profunda de tu personalidad, emociones y propósito de vida. Es una herramienta de autoconocimiento e integración personal.</li>
+            <li><strong>☀️ Revolución solar:</strong> Análisis de tu energía anual. Orienta sobre procesos, cambios y aprendizajes del año, sin carácter predictivo absoluto.</li>
+            <li><strong>👶 Carta natal infantil:</strong> Guía para comprender la personalidad y necesidades emocionales del niño/a. No reemplaza orientación psicológica o pedagógica.</li>
+            <li><strong>🧿 Sinastría / Carta compuesta:</strong> Estudio astrológico de compatibilidad y energía de la relación entre dos personas para comprender dinámicas, desafíos y potencial del vínculo.</li>
+            <li><strong>🌌 Tránsitos astrológicos:</strong> Análisis de los movimientos actuales del cielo y su impacto en tu carta natal para orientar procesos y momentos de cambio.</li>
+          </ul>
+
+          <h4>🌿 Consideración final</h4>
+          <p>
+            Este es un espacio creado con amor, respeto, cuidado y presencia. Mi intención es
+            acompañarte con claridad y contención, pero también es importante que asumas tu proceso
+            personal con responsabilidad y apertura.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 10. MODAL LIBRO DE RECLAMACIONES -->
+    <div id="reclamaciones-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Libro de Reclamaciones">
+      <div class="modal" style="max-width: 580px;">
+        <button type="button" class="modal-close" onclick="closeModal('reclamaciones-modal')" aria-label="Cerrar">×</button>
+        <div class="modal-eyebrow">Código de Protección y Defensa del Consumidor</div>
+        <h3>📖 Libro de Reclamaciones</h3>
+        <p style="font-size: 13.5px; color: var(--muted); margin-top: 6px;">
+          Proveedor: <strong>Fergis Marrero</strong> · fergismarrero.com · girasol@fergismarrero.com
+        </p>
+
+        <form id="reclamaciones-form" onsubmit="submitReclamacion(event)">
+          <div class="form-two-col">
+            <div class="form-row">
+              <label for="rec-nombre">Nombres</label>
+              <input id="rec-nombre" type="text" required />
+            </div>
+            <div class="form-row">
+              <label for="rec-apellidos">Apellidos</label>
+              <input id="rec-apellidos" type="text" required />
+            </div>
+          </div>
+
+          <div class="form-two-col">
+            <div class="form-row">
+              <label for="rec-doc-tipo">Documento</label>
+              <select id="rec-doc-tipo">
+                <option value="DNI">DNI</option>
+                <option value="CE">CE</option>
+                <option value="Pasaporte">Pasaporte</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <label for="rec-doc-num">Número de documento</label>
+              <input id="rec-doc-num" type="text" required />
+            </div>
+          </div>
+
+          <div class="form-two-col">
+            <div class="form-row">
+              <label for="rec-celular">Celular</label>
+              <input id="rec-celular" type="tel" required />
+            </div>
+            <div class="form-row">
+              <label for="rec-correo">Correo electrónico</label>
+              <input id="rec-correo" type="email" required />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <label for="rec-tipo">¿Qué deseas presentar?</label>
+            <select id="rec-tipo" required>
+              <option value="Reclamo">Reclamo (Desacuerdo relacionado al servicio)</option>
+              <option value="Queja">Queja (Malestar por la atención al público)</option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <label for="rec-detalle">Detalle de tu solicitud</label>
+            <textarea id="rec-detalle" required></textarea>
+          </div>
+
+          <div class="form-row">
+            <label for="rec-pedido">Pedido concreto</label>
+            <textarea id="rec-pedido" required></textarea>
+          </div>
+
+          <label style="display: flex; gap: 8px; align-items: flex-start; font-size: 12.5px; color: var(--muted); margin: 14px 0;">
+            <input type="checkbox" required style="margin-top: 3px;" />
+            <span>Declaro bajo juramento que los datos consignados son verdaderos y autorizo la atención de mi solicitud dentro del plazo legal aplicable.</span>
+          </label>
+
+          <button type="submit" class="btn-primary" style="width: 100%;">
+            Enviar solicitud por WhatsApp →
+          </button>
+        </form>
       </div>
     </div>
 
@@ -1218,14 +1731,35 @@
               },
               onApprove: function (_data, actions) {
                 return actions.order.capture().then(function (details) {
-                  const payerName =
-                    details?.payer?.name?.given_name ||
-                    document.getElementById('client-name').value.trim() ||
-                    'gracias';
+                  const inputName = document.getElementById('client-name').value.trim();
+                  const inputContact = document.getElementById('client-contact').value.trim();
+                  const payerGiven = details?.payer?.name?.given_name || '';
+                  const payerSurname = details?.payer?.name?.surname || '';
+                  const payerFull = [payerGiven, payerSurname].filter(Boolean).join(' ');
+                  const displayName = inputName || payerGiven || 'gracias';
+                  const fullName = inputName || payerFull || '';
+                  const contact = inputContact || details?.payer?.email_address || '';
+                  const orderId = details?.id || '';
+
+                  const waLines = [
+                    `Hola Fergis 🌻 Acabo de completar mi pago por PayPal para reservar mi sesión.`,
+                    `• Servicio: ${activeService.title}`,
+                    `• Monto pagado: USD ${activeService.usd}`,
+                  ];
+                  if (fullName) waLines.push(`• Nombre: ${fullName}`);
+                  if (contact) waLines.push(`• Contacto: ${contact}`);
+                  if (orderId) waLines.push(`• ID de pago PayPal: ${orderId}`);
+                  waLines.push('', 'Quedo atenta para coordinar fecha y hora de la videollamada 💛');
+
+                  const waLink = document.getElementById('success-wa-link');
+                  if (waLink) {
+                    waLink.href = `https://wa.me/51907671044?text=${encodeURIComponent(waLines.join('\n'))}`;
+                  }
+
                   document.getElementById('checkout-form-view').style.display = 'none';
                   document.getElementById('checkout-success-view').style.display = 'block';
                   document.getElementById('success-message').textContent =
-                    `¡Gracias, ${payerName}! Tu reserva para "${activeService.title}" (USD ${activeService.usd}) quedó confirmada. En breve nos pondremos en contacto para agendar tu videollamada.`;
+                    `¡Gracias, ${displayName}! Tu reserva para "${activeService.title}" (USD ${activeService.usd}) quedó confirmada. Toca el botón de abajo para escribirme por WhatsApp y agendar tu videollamada.`;
                 });
               },
               onError: function (err) {
@@ -1250,6 +1784,12 @@
         document.getElementById('summary-usd').textContent = `USD ${srv.usd}`;
         document.getElementById('soles-amount').textContent = `S/ ${srv.pen}`;
 
+        const waMsg = encodeURIComponent(
+          `Hola Fergis 🌻 Acabo de realizar/quiero coordinar el Yape de S/ ${srv.pen} para reservar la sesión: ${srv.title}.`
+        );
+        const waLink = document.getElementById('soles-wa-link');
+        if (waLink) waLink.href = `https://wa.me/51907671044?text=${waMsg}`;
+
         switchPayMethod('paypal');
         document.getElementById('checkout-modal').classList.add('open');
         document.body.style.overflow = 'hidden';
@@ -1261,6 +1801,47 @@
         document.body.style.overflow = '';
       }
 
+      function openModal(id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeModal(id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+
+      function submitReclamacion(e) {
+        e.preventDefault();
+        const nombre = document.getElementById('rec-nombre').value.trim();
+        const apellidos = document.getElementById('rec-apellidos').value.trim();
+        const docTipo = document.getElementById('rec-doc-tipo').value;
+        const docNum = document.getElementById('rec-doc-num').value.trim();
+        const celular = document.getElementById('rec-celular').value.trim();
+        const correo = document.getElementById('rec-correo').value.trim();
+        const tipo = document.getElementById('rec-tipo').value;
+        const detalle = document.getElementById('rec-detalle').value.trim();
+        const pedido = document.getElementById('rec-pedido').value.trim();
+
+        const msg =
+          `*LIBRO DE RECLAMACIONES - FERGISMARRERO.COM*\n\n` +
+          `*Tipo:* ${tipo}\n` +
+          `*Nombre:* ${nombre} ${apellidos}\n` +
+          `*Documento:* ${docTipo} ${docNum}\n` +
+          `*Celular:* ${celular}\n` +
+          `*Correo:* ${correo}\n` +
+          `*Detalle:* ${detalle}\n` +
+          `*Pedido:* ${pedido}`;
+
+        window.open(`https://wa.me/51907671044?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+        closeModal('reclamaciones-modal');
+        document.getElementById('reclamaciones-form').reset();
+      }
+
       function switchPayMethod(method) {
         const isPaypal = method === 'paypal';
         document.getElementById('tab-paypal').classList.toggle('active', isPaypal);
@@ -1269,8 +1850,13 @@
         document.getElementById('panel-soles').style.display = isPaypal ? 'none' : 'block';
       }
 
-      document.getElementById('checkout-modal').addEventListener('click', function (e) {
-        if (e.target === this) closeCheckout();
+      ['checkout-modal', 'terminos-modal', 'reclamaciones-modal'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.addEventListener('click', function (e) {
+            if (e.target === this) closeModal(id);
+          });
+        }
       });
 
       renderServices();
