@@ -6,7 +6,7 @@
     <title>Fergis Marrero — Tarot y Astrología</title>
     <meta
       name="description"
-      content="Sesiones de Tarot y Astrología por videollamada con Fergis Marrero. Lectura de Tarot, Energía 2027, Big Three, Carta Natal, Revolución Solar, Tránsitos y Sinastría."
+      content="Sesiones de Tarot y Astrología por videollamada con Fergis Marrero. Guía de Tránsitos Astrológicos 2027 en PDF, Tarot, Big Three, Carta Natal, Revolución Solar, Tránsitos y Sinastría."
     />
     <!-- Glacial Indifference (Normal 400 + Bold 700) -->
     <link
@@ -394,6 +394,11 @@
       .service-card.featured {
         background: linear-gradient(145deg, #fffbf0 0%, #fff1c7 100%);
         border: 1.5px solid #d9a43c;
+        grid-column: 1 / -1;
+      }
+
+      .services-grid.single-card {
+        grid-template-columns: 1fr;
       }
 
       .service-top {
@@ -1036,17 +1041,17 @@
       </div>
     </header>
 
-    <!-- 2. SPECIAL PROMO BANNER: ENERGÍA 2027 (clic en el banner abre la reserva; fácil de ocultar en febrero) -->
-    <section id="promo-energia-2027" class="promo-2027" aria-label="Promoción Energía 2027">
+    <!-- 2. SPECIAL PROMO BANNER: GUÍA DE TRÁNSITOS ASTROLÓGICOS 2027 (PDF) -->
+    <section id="promo-energia-2027" class="promo-2027" aria-label="Promoción Guía de Tránsitos Astrológicos 2027">
       <button
         type="button"
         class="promo-2027-btn"
-        onclick="openCheckout('energia-2027')"
-        aria-label="Reservar Lectura Especial Energía 2027"
+        onclick="openCheckout('guia-2027')"
+        aria-label="Comprar Guía de Tránsitos Astrológicos 2027 en PDF"
       >
         <img
-          src="images/banner-energia-2027.png"
-          alt="Energía 2027 — Descubre qué trae este año para ti. Reserva tu lectura."
+          src="images/banner-guia-2027.jpg"
+          alt="Guía de Tránsitos Astrológicos 2027 — Obtén aquí la guía de tu signo zodiacal. S/ 39 - USD 16."
         />
       </button>
     </section>
@@ -1283,7 +1288,7 @@
         <button type="button" class="modal-close" onclick="closeCheckout()" aria-label="Cerrar">×</button>
 
         <div id="checkout-form-view">
-          <div class="modal-eyebrow">Reserva tu sesión</div>
+          <div class="modal-eyebrow" id="modal-eyebrow">Reserva tu sesión</div>
           <h3 id="modal-title">Pasarela de pago</h3>
 
           <div class="modal-summary">
@@ -1305,6 +1310,24 @@
             <label for="client-contact">Tu correo o Instagram (@usuario)</label>
             <input id="client-contact" type="text" placeholder="Ej. maria@correo.com o @maria.f" />
           </div>
+          <div class="form-row" id="zodiac-row" style="display: none;">
+            <label for="client-zodiac">Tu signo zodiacal (para enviarte la guía PDF)</label>
+            <select id="client-zodiac" onchange="updateYapeLink()">
+              <option value="">Selecciona tu signo...</option>
+              <option value="Aries">Aries ♈</option>
+              <option value="Tauro">Tauro ♉</option>
+              <option value="Géminis">Géminis ♊</option>
+              <option value="Cáncer">Cáncer ♋</option>
+              <option value="Leo">Leo ♌</option>
+              <option value="Virgo">Virgo ♍</option>
+              <option value="Libra">Libra ♎</option>
+              <option value="Escorpio">Escorpio ♏</option>
+              <option value="Sagitario">Sagitario ♐</option>
+              <option value="Capricornio">Capricornio ♑</option>
+              <option value="Acuario">Acuario ♒</option>
+              <option value="Piscis">Piscis ♓</option>
+            </select>
+          </div>
 
           <div class="pay-tabs">
             <button type="button" id="tab-paypal" class="pay-tab active" onclick="switchPayMethod('paypal')">
@@ -1317,7 +1340,7 @@
 
           <div id="panel-paypal" class="pay-panel">
             <div id="paypal-button-container"></div>
-            <p style="font-size: 12px; color: var(--muted); text-align: center; margin-top: 8px;">
+            <p id="paypal-note" style="font-size: 12px; color: var(--muted); text-align: center; margin-top: 8px;">
               Pago seguro procesado por PayPal. Al completar tu pago coordinaremos tu horario.
             </p>
           </div>
@@ -1327,7 +1350,7 @@
               <p>
                 <strong>Monto a transferir:</strong> <span id="soles-amount">S/ 120</span>
               </p>
-              <p>
+              <p id="soles-note">
                 Realiza el <strong>Yape</strong> al número <strong>907 671 044</strong> a nombre de
                 <strong>Fergis Marrero</strong> y envíame la captura por WhatsApp para confirmar y
                 agendar tu videollamada.
@@ -1348,7 +1371,7 @@
           </div>
 
           <p style="font-size: 12px; color: var(--muted); text-align: center; margin-top: 14px;">
-            Al reservar aceptas los
+            Al continuar aceptas los
             <button
               type="button"
               onclick="openModal('terminos-modal')"
@@ -1362,7 +1385,7 @@
 
         <div id="checkout-success-view" class="success-box" style="display: none;">
           <div style="font-size: 42px;">🌻</div>
-          <h4>¡Pago recibido con éxito!</h4>
+          <h4 id="success-title">¡Pago recibido con éxito!</h4>
           <p id="success-message"></p>
           <div style="margin-top: 22px; display: flex; flex-direction: column; gap: 10px;">
             <a
@@ -1549,17 +1572,18 @@
             'Lectura completa de Tarot en vivo para resolver tus dudas, explorar tus caminos y recibir claridad en amor, trabajo o procesos personales.',
         },
         {
-          id: 'energia-2027',
-          category: 'tarot',
-          title: 'Lectura Especial: Energía 2027',
-          duration: '1 hora · Videollamada',
-          pen: 120,
-          usd: 45,
-          tag: 'Especial hasta febrero',
+          id: 'guia-2027',
+          category: 'astrologia',
+          isDigital: true,
+          title: 'Guía de Tránsitos Astrológicos 2027',
+          duration: 'Guía digital en PDF · Por signo zodiacal',
+          pen: 39,
+          usd: 16,
+          tag: 'Guía PDF · 2027',
           featured: true,
           seasonal2027: true,
           description:
-            'Lectura especial de apertura de año para conocer las energías, aprendizajes y oportunidades que te acompañarán durante el 2027.',
+            'Obtén la guía en formato PDF de tu signo zodiacal con los tránsitos astrológicos más importantes del 2027, eclipses, aprendizajes y energías clave del año. Entrega digital (no es videollamada).',
         },
 
         // ASTROLOGÍA (después!)
@@ -1640,8 +1664,18 @@
         tarotGrid.innerHTML = '';
         astroGrid.innerHTML = '';
 
+        const visibleTarot = SERVICES.filter(
+          (s) => s.category === 'tarot' && (!s.seasonal2027 || SHOW_ENERGIA_2027)
+        );
+        tarotGrid.classList.toggle('single-card', visibleTarot.length === 1);
+
         SERVICES.forEach((srv) => {
           if (srv.seasonal2027 && !SHOW_ENERGIA_2027) return;
+
+          const modeText = srv.isDigital
+            ? '📄 Guía digital en PDF (entrega online)'
+            : '💻 Sesión por videollamada';
+          const btnText = srv.isDigital ? 'Comprar guía PDF' : 'Reservar y pagar';
 
           const card = document.createElement('article');
           card.className = 'service-card' + (srv.featured ? ' featured' : '');
@@ -1661,9 +1695,9 @@
               <p class="service-desc">${srv.description}</p>
             </div>
             <div class="service-footer">
-              <span class="service-mode">💻 Sesión por videollamada</span>
+              <span class="service-mode">${modeText}</span>
               <button type="button" class="btn-book" onclick="openCheckout('${srv.id}')">
-                Reservar y pagar
+                ${btnText}
               </button>
             </div>
           `;
@@ -1716,7 +1750,10 @@
               createOrder: function (_data, actions) {
                 const name = document.getElementById('client-name').value.trim();
                 const contact = document.getElementById('client-contact').value.trim();
-                const note = [name, contact].filter(Boolean).join(' · ');
+                const zodiac = activeService.isDigital
+                  ? document.getElementById('client-zodiac').value.trim()
+                  : '';
+                const note = [name, zodiac, contact].filter(Boolean).join(' · ');
                 return actions.order.create({
                   purchase_units: [
                     {
@@ -1733,6 +1770,9 @@
                 return actions.order.capture().then(function (details) {
                   const inputName = document.getElementById('client-name').value.trim();
                   const inputContact = document.getElementById('client-contact').value.trim();
+                  const zodiac = activeService.isDigital
+                    ? document.getElementById('client-zodiac').value.trim()
+                    : '';
                   const payerGiven = details?.payer?.name?.given_name || '';
                   const payerSurname = details?.payer?.name?.surname || '';
                   const payerFull = [payerGiven, payerSurname].filter(Boolean).join(' ');
@@ -1741,25 +1781,44 @@
                   const contact = inputContact || details?.payer?.email_address || '';
                   const orderId = details?.id || '';
 
-                  const waLines = [
-                    `Hola Fergis 🌻 Acabo de completar mi pago por PayPal para reservar mi sesión.`,
-                    `• Servicio: ${activeService.title}`,
-                    `• Monto pagado: USD ${activeService.usd}`,
-                  ];
+                  const waLines = activeService.isDigital
+                    ? [
+                        `Hola Fergis 🌻 Acabo de completar mi pago por PayPal para obtener mi guía PDF.`,
+                        `• Producto: ${activeService.title} (PDF)`,
+                        `• Monto pagado: USD ${activeService.usd}`,
+                      ]
+                    : [
+                        `Hola Fergis 🌻 Acabo de completar mi pago por PayPal para reservar mi sesión.`,
+                        `• Servicio: ${activeService.title}`,
+                        `• Monto pagado: USD ${activeService.usd}`,
+                      ];
+                  if (zodiac) waLines.push(`• Signo zodiacal: ${zodiac}`);
                   if (fullName) waLines.push(`• Nombre: ${fullName}`);
                   if (contact) waLines.push(`• Contacto: ${contact}`);
                   if (orderId) waLines.push(`• ID de pago PayPal: ${orderId}`);
-                  waLines.push('', 'Quedo atenta para coordinar fecha y hora de la videollamada 💛');
+                  waLines.push(
+                    '',
+                    activeService.isDigital
+                      ? 'Quedo atenta para recibir mi guía en PDF 💛'
+                      : 'Quedo atenta para coordinar fecha y hora de la videollamada 💛'
+                  );
 
                   const waLink = document.getElementById('success-wa-link');
                   if (waLink) {
                     waLink.href = `https://wa.me/51907671044?text=${encodeURIComponent(waLines.join('\n'))}`;
+                    waLink.textContent = activeService.isDigital
+                      ? '💬 Escribir por WhatsApp para recibir mi guía PDF →'
+                      : '💬 Escribir por WhatsApp para agendar →';
                   }
 
                   document.getElementById('checkout-form-view').style.display = 'none';
                   document.getElementById('checkout-success-view').style.display = 'block';
-                  document.getElementById('success-message').textContent =
-                    `¡Gracias, ${displayName}! Tu reserva para "${activeService.title}" (USD ${activeService.usd}) quedó confirmada. Toca el botón de abajo para escribirme por WhatsApp y agendar tu videollamada.`;
+                  document.getElementById('success-title').textContent = activeService.isDigital
+                    ? '¡Compra recibida con éxito!'
+                    : '¡Pago recibido con éxito!';
+                  document.getElementById('success-message').textContent = activeService.isDigital
+                    ? `¡Gracias, ${displayName}! Tu compra de "${activeService.title}" (PDF · USD ${activeService.usd}) quedó confirmada. Toca el botón de abajo para escribirme por WhatsApp y recibir tu guía en PDF.`
+                    : `¡Gracias, ${displayName}! Tu reserva para "${activeService.title}" (USD ${activeService.usd}) quedó confirmada. Toca el botón de abajo para escribirme por WhatsApp y agendar tu videollamada.`;
                 });
               },
               onError: function (err) {
@@ -1771,25 +1830,49 @@
         });
       }
 
+      function updateYapeLink() {
+        if (!activeService) return;
+        const zodiac = activeService.isDigital
+          ? document.getElementById('client-zodiac').value.trim()
+          : '';
+        const msg = activeService.isDigital
+          ? `Hola Fergis 🌻 Acabo de realizar/quiero coordinar el Yape de S/ ${activeService.pen} para obtener la ${activeService.title} (PDF)${zodiac ? ` — Signo: ${zodiac}` : ''}.`
+          : `Hola Fergis 🌻 Acabo de realizar/quiero coordinar el Yape de S/ ${activeService.pen} para reservar la sesión: ${activeService.title}.`;
+        const waLink = document.getElementById('soles-wa-link');
+        if (waLink) waLink.href = `https://wa.me/51907671044?text=${encodeURIComponent(msg)}`;
+      }
+
       function openCheckout(serviceId) {
         const srv = SERVICES.find((s) => s.id === serviceId);
         if (!srv) return;
         activeService = srv;
 
+        const isDigital = Boolean(srv.isDigital);
         document.getElementById('checkout-form-view').style.display = 'block';
         document.getElementById('checkout-success-view').style.display = 'none';
+        document.getElementById('modal-eyebrow').textContent = isDigital
+          ? 'Obtén tu guía digital en PDF'
+          : 'Reserva tu sesión';
         document.getElementById('summary-name').textContent = srv.title;
         document.getElementById('summary-duration').textContent = srv.duration;
         document.getElementById('summary-pen').textContent = `S/ ${srv.pen}`;
         document.getElementById('summary-usd').textContent = `USD ${srv.usd}`;
         document.getElementById('soles-amount').textContent = `S/ ${srv.pen}`;
+        document.getElementById('zodiac-row').style.display = isDigital ? 'block' : 'none';
+        document.getElementById('paypal-note').textContent = isDigital
+          ? 'Pago seguro procesado por PayPal. Al completar tu pago te enviaremos tu guía PDF por WhatsApp.'
+          : 'Pago seguro procesado por PayPal. Al completar tu pago coordinaremos tu horario.';
+        document.getElementById('soles-note').innerHTML = isDigital
+          ? 'Realiza el <strong>Yape</strong> al número <strong>907 671 044</strong> a nombre de <strong>Fergis Marrero</strong> y envíame la captura por WhatsApp junto con tu signo para enviarte tu guía PDF.'
+          : 'Realiza el <strong>Yape</strong> al número <strong>907 671 044</strong> a nombre de <strong>Fergis Marrero</strong> y envíame la captura por WhatsApp para confirmar y agendar tu videollamada.';
+        const successWa = document.getElementById('success-wa-link');
+        if (successWa) {
+          successWa.textContent = isDigital
+            ? '💬 Escribir por WhatsApp para recibir mi guía PDF →'
+            : '💬 Escribir por WhatsApp para agendar →';
+        }
 
-        const waMsg = encodeURIComponent(
-          `Hola Fergis 🌻 Acabo de realizar/quiero coordinar el Yape de S/ ${srv.pen} para reservar la sesión: ${srv.title}.`
-        );
-        const waLink = document.getElementById('soles-wa-link');
-        if (waLink) waLink.href = `https://wa.me/51907671044?text=${waMsg}`;
-
+        updateYapeLink();
         switchPayMethod('paypal');
         document.getElementById('checkout-modal').classList.add('open');
         document.body.style.overflow = 'hidden';
